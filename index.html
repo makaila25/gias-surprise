@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ccc;
+      position: absolute;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="content"></div>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    let step = 0;
+    const content = document.getElementById("content");
+
+    showStep();
+
+    function showStep() {
+      if (step === 0) {
+        content.innerHTML = `
+          <h2>Hii 🥺 just one tiny question</h2>
+          <button class="yes" onclick="next()">Next ➡️</button>
+        `;
+      }
+
+      if (step === 1) {
+        content.innerHTML = `
+          <h2>Heike is your Valentine, right??! 💘</h2>
+          <button class="yes" onclick="next()">Yes 😌</button>
+          <button class="no" onmouseover="moveNo(this)">No 😭</button>
+        `;
+      }
+
+      if (step === 2) {
+        content.innerHTML = `
+          <h2>You didn’t even hesitate saying yes, right?! 👀</h2>
+          <button class="yes" onclick="next()">Yes 💕</button>
+          <button class="no" onmouseover="moveNo(this)">No 😭</button>
+        `;
+      }
+
+      if (step === 3) {
+        content.innerHTML = `
+          <h2>Do you realise this answer is being recorded? 👀📸</h2>
+          <button class="yes" onclick="next()">Yes 😳</button>
+          <button class="no" onmouseover="moveNo(this)">No 😭</button>
+        `;
+      }
+
+      if (step === 4) {
+        content.innerHTML = `
+          <h2>Last chance… 👀<br>Heike is DEFINITELY your Valentine, right?</h2>
+          <button class="yes" onclick="finalPage()">YES 💘</button>
+          <button class="no" onmouseover="moveNo(this)">No 😭</button>
+        `;
+      }
+    }
+
+    function next() {
+      step++;
+      showStep();
+    }
+
+    function moveNo(btn) {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    function finalPage() {
+      content.innerHTML = `
+        <h2>Awwwww ❤️🥰</h2>
+        <p>You’re blessed to have <b>Heike</b> as your Valentine 💕<br>
+        Don’t mess it up 😌<br><br>
+        Byeeee 💞</p>
+      `;
+      startConfetti();
+      setTimeout(stopConfetti, 3000);
+    }
+
+    // 🎉 CONFETTI
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let confettiPieces = [];
+    let confettiInterval;
+
+    function startConfetti() {
+      for (let i = 0; i < 150; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 10,
+          color: `hsl(${Math.random() * 360}, 100%, 50%)`
+        });
+      }
+      confettiInterval = setInterval(drawConfetti, 20);
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        p.y += p.d;
+        if (p.y > canvas.height) p.y = 0;
+      });
+    }
+
+    function stopConfetti() {
+      clearInterval(confettiInterval);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  </script>
+
+</body>
+</html>
